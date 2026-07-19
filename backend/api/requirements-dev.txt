@@ -1,0 +1,7 @@
+# Development-only tooling for the CommitLens AI backend.
+# Install with: backend/api/.venv/bin/pip install -r backend/api/requirements-dev.txt
+# Not required to run the app; used by ./scripts/lint.sh and ./scripts/test.sh.
+-r requirements.txt
+ruff>=0.6
+mypy>=1.11
+pytest>=8.0

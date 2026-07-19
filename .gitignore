@@ -1,0 +1,76 @@
+# macOS
+.DS_Store
+*.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+venv/
+env/
+
+# Node / frontend
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment files
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+
+# Local databases and runtime state
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+backend/api/local.db
+backend/api/*.db-journal
+backend/api/*.sqlite-journal
+backend/api/*.sqlite3-journal
+chroma_db/
+**/chroma_db/
+
+# Media and generated analysis artifacts
+*.mp4
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.mov
+*.avi
+backend/discovery/out/
+backend/test/downloads/
+backend/test/results/
+backend/test/samples/
+backend/test/confidence_result.json
+
+# Secrets and credentials
+secret.json
+cookies.txt
+**/cookies.txt
+*.pem
+*.key
+
+# Local model/checkpoint artifacts
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.gguf
+*.bin
+models/
+**/models/

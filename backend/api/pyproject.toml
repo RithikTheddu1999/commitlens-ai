@@ -1,0 +1,39 @@
+# Tooling configuration for the CommitLens AI backend API.
+# This file configures ruff (lint + format) and mypy (type-check) only.
+# Runtime dependencies are declared in requirements.txt; dev tooling in
+# requirements-dev.txt.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "__pycache__", "scripts"]
+
+[tool.ruff.lint]
+# A pragmatic, high-signal rule set for a small local-first service.
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # import sorting
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line length is handled by the formatter, not enforced as a hard error
+    "B008",  # FastAPI uses `Depends()` as a default argument by design
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Test modules insert the package dir onto sys.path before importing app
+# modules, so imports intentionally follow executable statements.
+"tests/*" = ["B011", "E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+# Pragmatic settings: this is a prototype, not a fully typed codebase.
+# We check for real errors without demanding exhaustive annotations.
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = false
+exclude = ['\.venv', 'tests']

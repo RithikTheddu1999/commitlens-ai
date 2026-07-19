@@ -1,0 +1,20 @@
+# Optional runtime dependencies for opt-in features.
+# Not required for the default local demo or for article-URL ingestion (stdlib only).
+# Install with: backend/api/.venv/bin/pip install -r backend/api/requirements-optional.txt
+#
+# youtube-transcript-api: fetches a YouTube video's existing caption track for the
+# opt-in "Fetch from URL" feature. It downloads captions only, never the video.
+youtube-transcript-api>=1.0
+
+# ddgs: free DuckDuckGo web search (no API key) for the opt-in "Verify with web
+# evidence" feature (ENABLE_EVIDENCE_SEARCH=1).
+ddgs>=9.0
+
+# trafilatura: offline main-content extraction for press releases / article URLs
+# (ENABLE_URL_INGESTION=1). Used as the no-network fallback when Jina Reader
+# (r.jina.ai, no package needed) is unavailable. No API key required.
+trafilatura>=2.0
+
+# groq: hosted LLM used when LLM_PROVIDER=groq. Sharper extraction/verification
+# judgments than a small local model. Needs GROQ_API_KEY.
+groq>=1.0

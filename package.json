@@ -1,0 +1,12 @@
+{
+  "name": "commitlens-ai",
+  "private": true,
+  "scripts": {
+    "demo": "./scripts/run_demo.sh",
+    "dev": "./scripts/run_demo.sh",
+    "demo:reset": "./scripts/reset_demo.sh",
+    "demo:record": "./scripts/record_demo.sh",
+    "test": "./scripts/test.sh",
+    "lint": "./scripts/lint.sh"
+  }
+}
